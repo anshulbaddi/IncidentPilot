@@ -2,15 +2,25 @@ import { SignIn } from "@clerk/nextjs";
 
 export default function SignInPage() {
   return (
-    <div className="min-h-screen bg-gray-950 flex items-center justify-center px-4">
+    <div
+      className="min-h-screen bg-gray-950 flex items-center justify-center px-4"
+      style={{
+        backgroundImage:
+          "radial-gradient(circle at 1px 1px, #1e293b 1px, transparent 0)",
+        backgroundSize: "32px 32px",
+      }}
+    >
       <div className="w-full max-w-md space-y-6">
-
-        <div className="text-center space-y-1">
+        <div className="text-center space-y-2">
           <div className="flex items-center justify-center gap-2">
             <span className="text-red-500 font-bold text-3xl">●</span>
             <span className="font-bold text-2xl tracking-tight text-white">IncidentPilot</span>
           </div>
           <p className="text-gray-400 text-sm">AI-powered incident response</p>
+          <div className="inline-flex items-center gap-1.5 bg-red-950/40 border border-red-900/50 rounded-full px-3 py-1 mt-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+            <span className="text-red-400 text-xs font-medium">Live monitoring active</span>
+          </div>
         </div>
 
         <SignIn
