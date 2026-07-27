@@ -3,6 +3,7 @@ import { incidents } from "@/lib/db/schema";
 import { desc } from "drizzle-orm";
 import Link from "next/link";
 import BulkResolveButton from "./bulk-resolve-button";
+import AutoRefresh from "./auto-refresh";
 
 const SEVERITY_COLOR: Record<string, string> = {
   p1: "bg-red-500/20 text-red-400 border-red-500/30",
@@ -36,6 +37,7 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-8">
+      <AutoRefresh intervalMs={10000} />
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Incidents</h1>
         <div className="flex gap-4 text-sm">
