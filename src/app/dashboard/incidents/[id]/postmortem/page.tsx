@@ -3,6 +3,7 @@ import { incidents, postmortems } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import ReactMarkdown from "react-markdown";
 
 export default async function PostmortemPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -61,9 +62,19 @@ export default async function PostmortemPage({ params }: { params: Promise<{ id:
         </div>
       ) : (
         <div className="bg-gray-900 border border-gray-800 rounded-lg p-8">
-          <pre className="text-sm text-gray-200 whitespace-pre-wrap font-mono leading-relaxed">
-            {postmortem.contentMd}
-          </pre>
+          <div className="prose prose-invert prose-sm max-w-none
+            prose-headings:font-semibold prose-headings:text-white
+            prose-h1:text-xl prose-h2:text-lg prose-h2:border-b prose-h2:border-gray-700 prose-h2:pb-1
+            prose-p:text-gray-300 prose-p:leading-relaxed
+            prose-strong:text-white
+            prose-code:text-orange-300 prose-code:bg-gray-800 prose-code:px-1 prose-code:rounded prose-code:text-xs
+            prose-pre:bg-gray-800 prose-pre:border prose-pre:border-gray-700
+            prose-li:text-gray-300
+            prose-table:text-sm prose-th:text-gray-400 prose-td:text-gray-300
+            prose-hr:border-gray-700
+            prose-a:text-blue-400">
+            <ReactMarkdown>{postmortem.contentMd}</ReactMarkdown>
+          </div>
         </div>
       )}
 
